@@ -19,4 +19,4 @@ comparing the words themselves. Node.js 22, standard library only.
 node main.ts
 ```
 
-MIT licensed.
+MIT licensed. Code authored by Gemini Neon high (gemini-4-neon).
