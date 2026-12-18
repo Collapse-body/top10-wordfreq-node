@@ -469,3 +469,4 @@ function main() {
 }
 
 main();
+// Entry: node main.ts (Node.js 22, standard library only).
