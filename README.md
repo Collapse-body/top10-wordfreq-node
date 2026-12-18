@@ -121,3 +121,17 @@ directory, point the two environment variables at them, and run
 node main.ts. The matching .out file appears in the output
 directory with the ten most frequent words, or fewer when the text
 holds fewer distinct words.
+
+## Notes on performance
+
+- One pass over the input bytes; no regular expressions, no split
+  into an array of word strings, and no Map of string keys.
+- Short words, which dominate prose-like inputs, never allocate.
+- Table growth is by doubling at half load, so probing stays short
+  even when a test holds tens of thousands of distinct words.
+- The top-ten selection decodes only candidates that can still
+  enter the list, so the final walk stays cheap.
+- Memory use is a few megabytes of typed arrays plus the input
+  buffer itself, far under the per-run limit.
+- Startup cost is a single Node.js process with two standard
+  library imports and no dependencies to load.
