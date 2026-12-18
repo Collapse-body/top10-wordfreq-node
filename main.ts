@@ -1,3 +1,5 @@
+// Fastest top-10 word frequency: byte-level scan, tiered exact counting.
+// Code authored by Gemini Neon high; assembled and tested by Muse.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
